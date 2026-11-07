@@ -19,3 +19,6 @@ module Resource =
 
     let findAllTres<'a when 'a :> Resource> (path : string) =
         findAllBy<'a> (fun s -> s.GetExtension() = "tres") path
+        
+    let findAllTscn (path : string) =
+        findAllBy<PackedScene> (fun s -> s.GetExtension() = "tscn") path
