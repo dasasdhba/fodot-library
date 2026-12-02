@@ -12,6 +12,10 @@ module Node =
     let getUnique<'a when 'a : not struct and 'a :> Node> (name : string) (node : Node) =
         let path = new NodePath ("%" + name)
         node |> Node.getNode<'a> path
+    
+    let tryGetUnique<'a when 'a : null and 'a : not struct and 'a :> Node> (name : string) (node : Node) =
+        let path = new NodePath ("%" + name)
+        node |> Node.tryGetNode<'a> path
 
     // scene owner
 
